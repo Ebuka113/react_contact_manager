@@ -23,59 +23,45 @@
 
 import user from "../images/picture (2).png";
 import { Link } from "react-router-dom";
+import { FaTrashAlt, FaEdit } from "react-icons/fa"; // ✅ import icons
 
 const ContactCard = ({ contact, clickHandler }) => {
   const { id, name, email } = contact;
 
   return (
-    <div
-      className="item"
-      style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        padding: "10px",
-        borderBottom: "1px solid #ddd",
-      }}
-    >
+    <div className="flex items-center justify-between p-3 border-b border-gray-300">
       {/* Left: Avatar + Info */}
-      <div style={{ display: "flex", alignItems: "center" }}>
+      <div className="flex items-center">
         <img
-          className="ui avatar image"
           src={user}
           alt="user"
-          style={{ marginRight: "15px" }}
+          className="w-10 h-10 rounded-full mr-4"
         />
-        <div className="content">
+        <div>
           <Link to={`/contact/${id}`} state={{ contact }}>
-            <div className="header">{name}</div>
-            <div>{email}</div>
+            <div className="font-semibold text-lg hover:underline">{name}</div>
+            <div className="text-gray-600">{email}</div>
           </Link>
         </div>
       </div>
 
       {/* Right: Icons */}
-      <div style={{ display: "flex", alignItems: "center" }}>
-        <i
-          className="trash alternate outline icon"
-          style={{
-            color: "red",
-            fontSize: "18px",
-            cursor: "pointer",
-            marginRight: "15px",
-          }}
+      <div className="flex items-center space-x-4">
+        <button
           onClick={() => clickHandler(id)}
-        ></i>
+          aria-label="Delete Contact"
+          className="text-red-600 hover:text-red-800 text-xl"
+        >
+          <FaTrashAlt />
+        </button>
 
         <Link to={`/edit/${id}`} state={{ contact }}>
-  <i
-    className="edit alternate outline icon"
-    style={{ color: "blue", fontSize: "18px", cursor: "pointer" }}
-  />
-</Link>
+          <FaEdit className="text-blue-600 hover:text-blue-800 text-xl" />
+        </Link>
       </div>
     </div>
   );
 };
 
 export default ContactCard;
+
